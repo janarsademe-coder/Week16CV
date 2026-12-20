@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= person.fName %> <%= person.lName %> | CV</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/karussell.js" defer></script>
+</head>
+<body>
+  <div id="cv">
+    <header>
+      <h1><span id="fName"><%= person.fName %></span> <span id="lName"><%= person.lName %></span></h1>
+      <p><span id="role"><%= person.role %></span> · <span id="age"><%= person.age %></span> aastat</p>
+      <button class="initsiaalid" type="button" aria-label="Näita järgmist pilti">
+        <img src="/images/js.svg" alt="Initsiaalid">
+        <!-- Isis França, https://unsplash.com/photos/hsPFuudRg5I -->
+        <img src="/images/hammasrattad.jpg" alt="Metallist hammasrattad" hidden>
+        <!-- aluminum Zheng ji, https://unsplash.com/photos/sxtClAGwRck -->
+        <img src="/images/metall.jpg" alt="Metalli töötlemine tööpingil" hidden>
+      </button>
+      <span class="vihje">Klõpsa pildil · <span id="loendur" aria-live="polite">1 / 3</span></span>
+    </header>
+
+    <main>
+      <section>
+        <h2>Minust</h2>
+        <p id="about"><%= person.about %></p>
+      </section>
+
+      <section>
+        <h2>Haridus</h2>
+        <ul id="education" class="haridus">
+          <% person.education.forEach(item => { %>
+            <li><strong><%= item.school %></strong><%= item.description %></li>
+          <% }); %>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Töökogemus</h2>
+        <ul id="experience">
+          <% person.experience.forEach(job => { %>
+            <li><strong><%= job.company %> (<%= job.period %>)</strong><%= job.position %></li>
+          <% }); %>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Oskused ja kvalifikatsioonid</h2>
+        <ul id="skills" class="oskused">
+          <% person.skills.concat(person.languages).forEach(skill => { %>
+            <li><%= skill %></li>
+          <% }); %>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <h2>Kontaktandmed</h2>
+      <address>
+        Telefon: <span id="phone"><%= person.phone %></span><br>
+        E-post: <span id="email"><%= person.email %></span><br>
+        Asukoht: <span id="location"><%= person.location %></span>
+      </address>
+    </footer>
+  </div>
+</body>
+</html>
